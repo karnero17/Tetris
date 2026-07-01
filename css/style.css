@@ -1,0 +1,262 @@
+/* ==========================================================================
+   style.css — Tema neon futurista para a interface ao redor do Canvas
+   ========================================================================== */
+
+@font-face {
+  /* Sem dependências externas: se a fonte "Orbitron" não estiver instalada
+     localmente, o fallback sans-serif definido em cada regra é usado. */
+  font-family: 'Orbitron';
+  src: local('Orbitron');
+  font-display: swap;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: #05040d;
+  color: #e8e8ff;
+  font-family: 'Orbitron', 'Segoe UI', sans-serif;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#stage {
+  position: relative;
+  width: 800px;
+  height: 600px;
+  box-shadow: 0 0 60px rgba(0, 229, 255, 0.15), 0 0 120px rgba(196, 0, 255, 0.08);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+#game-canvas {
+  display: block;
+  width: 800px;
+  height: 600px;
+  background: #0a0a1a;
+  image-rendering: optimizeSpeed;
+}
+
+/* ---------------------------- Overlays ---------------------------- */
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse at center, rgba(10, 8, 30, 0.88) 0%, rgba(4, 3, 12, 0.96) 100%);
+  backdrop-filter: blur(2px);
+  z-index: 10;
+  transition: opacity 0.2s ease;
+}
+
+.overlay.hidden {
+  display: none;
+}
+
+.overlay-transparent {
+  background: transparent;
+  backdrop-filter: none;
+  pointer-events: none;
+}
+
+.panel {
+  background: rgba(14, 12, 32, 0.9);
+  border: 1px solid rgba(0, 229, 255, 0.35);
+  border-radius: 14px;
+  padding: 28px 36px;
+  min-width: 360px;
+  text-align: center;
+  box-shadow: 0 0 30px rgba(0, 229, 255, 0.25), inset 0 0 30px rgba(196, 0, 255, 0.05);
+}
+
+.menu-panel {
+  min-width: 480px;
+}
+
+/* ---------------------------- Tipografia ---------------------------- */
+
+.glitch-title {
+  font-size: 34px;
+  letter-spacing: 3px;
+  margin: 0 0 6px 0;
+  color: #fff;
+  text-shadow:
+    0 0 6px #00e5ff,
+    0 0 18px #00e5ff,
+    0 0 40px #c400ff;
+}
+
+.glitch-title span {
+  color: #ff2b6e;
+  text-shadow: 0 0 10px #ff2b6e, 0 0 30px #ff2b6e;
+}
+
+.subtitle {
+  color: #a9a9d6;
+  font-size: 13px;
+  margin: 0 0 20px 0;
+  letter-spacing: 0.5px;
+}
+
+h2 {
+  font-size: 26px;
+  margin: 0 0 14px 0;
+  color: #fff;
+  text-shadow: 0 0 10px #00e5ff, 0 0 24px #c400ff;
+  letter-spacing: 2px;
+}
+
+/* ---------------------------- Dificuldade ---------------------------- */
+
+.diff-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.diff-btn {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+  padding: 12px 10px;
+  color: #cfcfe8;
+  cursor: pointer;
+  font-family: inherit;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: all 0.15s ease;
+}
+
+.diff-btn:hover {
+  border-color: #00e5ff;
+  background: rgba(0, 229, 255, 0.08);
+  transform: translateY(-1px);
+}
+
+.diff-btn.active {
+  border-color: #ff2b6e;
+  background: rgba(255, 43, 110, 0.12);
+  box-shadow: 0 0 16px rgba(255, 43, 110, 0.35);
+}
+
+.diff-name {
+  font-size: 15px;
+  font-weight: bold;
+  color: #fff;
+}
+
+.diff-desc {
+  font-size: 10px;
+  color: #9b9bc4;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* ---------------------------- Botões ---------------------------- */
+
+.btn-primary,
+.btn-secondary {
+  font-family: inherit;
+  font-size: 14px;
+  letter-spacing: 1px;
+  padding: 12px 26px;
+  border-radius: 8px;
+  cursor: pointer;
+  border: none;
+  margin-top: 4px;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #00e5ff, #c400ff);
+  color: #05040d;
+  font-weight: bold;
+  box-shadow: 0 0 18px rgba(0, 229, 255, 0.5);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 0 26px rgba(196, 0, 255, 0.6);
+}
+
+.btn-secondary {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #cfcfe8;
+}
+
+.btn-secondary:hover {
+  border-color: #fff;
+  color: #fff;
+}
+
+/* ---------------------------- Opções / Rodapé ---------------------------- */
+
+.options-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 18px;
+}
+
+.switch-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: #b3b3d9;
+}
+
+.controls-help {
+  margin-top: 20px;
+  font-size: 10.5px;
+  color: #8686b3;
+  font-family: 'Segoe UI', sans-serif;
+  line-height: 1.5;
+}
+
+.stats-box {
+  font-family: 'Segoe UI', sans-serif;
+  font-size: 13px;
+  color: #cfcfe8;
+  text-align: left;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 12px 18px;
+  margin-bottom: 6px;
+}
+
+.stats-box div {
+  display: flex;
+  justify-content: space-between;
+  padding: 3px 0;
+}
+
+/* ---------------------------- Contagem regressiva ---------------------------- */
+
+.countdown-text {
+  font-size: 120px;
+  font-weight: bold;
+  color: #fff;
+  text-shadow: 0 0 20px #00e5ff, 0 0 60px #c400ff;
+  animation: pulse 0.9s ease-out;
+}
+
+@keyframes pulse {
+  0% { transform: scale(0.6); opacity: 0; }
+  30% { transform: scale(1.15); opacity: 1; }
+  100% { transform: scale(1); opacity: 0.85; }
+}

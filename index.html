@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TETRIS // NEON VS CPU</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <div id="stage">
+    <canvas id="game-canvas" width="800" height="600"></canvas>
+
+    <!-- ======================= MENU PRINCIPAL ======================= -->
+    <div id="menu-overlay" class="overlay">
+      <div class="panel menu-panel">
+        <h1 class="glitch-title">TETRIS<span>::</span>VS CPU</h1>
+        <p class="subtitle">Escolha a dificuldade do adversário</p>
+
+        <div class="diff-grid">
+          <button class="diff-btn" data-difficulty="easy">
+            <span class="diff-name">Fácil</span>
+            <span class="diff-desc">CPU comete erros e reage devagar</span>
+          </button>
+          <button class="diff-btn active" data-difficulty="medium">
+            <span class="diff-name">Médio</span>
+            <span class="diff-desc">Jogo equilibrado e competitivo</span>
+          </button>
+          <button class="diff-btn" data-difficulty="hard">
+            <span class="diff-name">Difícil</span>
+            <span class="diff-desc">Poucos erros, boas construções</span>
+          </button>
+          <button class="diff-btn" data-difficulty="expert">
+            <span class="diff-name">Especialista</span>
+            <span class="diff-desc">Otimiza Tetris e T-Spins</span>
+          </button>
+        </div>
+
+        <button id="start-btn" class="btn-primary">INICIAR PARTIDA</button>
+
+        <div class="options-row">
+          <label class="switch-label">
+            <input type="checkbox" id="sound-toggle" checked />
+            <span>Som</span>
+          </label>
+          <label class="switch-label">
+            Volume
+            <input type="range" id="volume-slider" min="0" max="1" step="0.05" value="0.25" />
+          </label>
+        </div>
+
+        <div class="controls-help">
+          <strong>Controles:</strong> ← → mover · ↑ girar (Z gira invertido) · ↓ soft drop ·
+          Espaço hard drop · C hold · P pausa
+        </div>
+      </div>
+    </div>
+
+    <!-- ======================= CONTAGEM REGRESSIVA ======================= -->
+    <div id="countdown-overlay" class="overlay hidden overlay-transparent">
+      <div id="countdown-text" class="countdown-text">3</div>
+    </div>
+
+    <!-- ======================= PAUSA ======================= -->
+    <div id="pause-overlay" class="overlay hidden">
+      <div class="panel">
+        <h2>PAUSADO</h2>
+        <button id="resume-btn" class="btn-primary">Continuar</button>
+      </div>
+    </div>
+
+    <!-- ======================= FIM DE JOGO ======================= -->
+    <div id="gameover-overlay" class="overlay hidden">
+      <div class="panel">
+        <h2 id="gameover-title">VITÓRIA!</h2>
+        <p id="gameover-subtitle" class="subtitle"></p>
+        <div id="gameover-stats" class="stats-box"></div>
+        <div class="options-row">
+          <button id="restart-btn" class="btn-primary">Jogar Novamente</button>
+          <button id="menu-btn" class="btn-secondary">Menu</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/piece.js"></script>
+  <script src="js/board.js"></script>
+  <script src="js/sound.js"></script>
+  <script src="js/effects.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/cpu.js"></script>
+  <script src="js/renderer.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
