@@ -79,15 +79,12 @@
       this.lastAction = null;
       this.stats.pieces++;
 
-      // Detecção robusta de "topo estourado": como a peça nasce em linhas
-      // negativas (acima do tabuleiro visível, sempre "livres" para a colisão),
-      // não basta checar se ela colide na posição de spawn — também é preciso
-      // checar se ela sequer consegue descer 1 linha. Se não conseguir, a pilha
-      // já invadiu a zona de spawn e a partida acabou (mesmo que nenhuma célula
-      // da peça esteja, ainda, dentro da área visível do tabuleiro).
-      const spawnCells = this.current.getCells();
-      const oneDownCells = this.current.getCells(this.current.rotation, this.current.x, this.current.y + 1);
-      if (this.board.collides(spawnCells) || this.board.collides(oneDownCells)) {
+      // "Block out": a nova peça já nasce sobreposta a blocos existentes.
+      // Isso não impede o jogador de mover a peça para os lados antes de travar
+      // (por isso não checamos "1 linha abaixo" aqui) — o outro caso de derrota,
+      // a pilha crescer até a zona de spawn ("lock out"), é tratado por
+      // isTopOut() logo após cada peça travar, em lockPiece().
+      if (this.board.collides(this.current.getCells())) {
         this.gameOver = true;
       }
     }
@@ -355,9 +352,7 @@
         while (this.fallingAttack && this.fallingAttack.timer >= ATTACK_FALL_INTERVAL) {
           this.fallingAttack.timer -= ATTACK_FALL_INTERVAL;
           const nextCells = this.getAttackCells(this.fallingAttack, this.fallingAttack.y + 1);
-          const blockedByBoard = this.board.collides(nextCells);
-          const blockedByCurrentPiece = this.current && this.cellsOverlap(nextCells, this.current.getCells());
-          if (blockedByBoard || blockedByCurrentPiece) {
+          if (this.board.collides(nextCells)) {
             const lockCells = this.getAttackCells(this.fallingAttack);
             this.board.lock(lockCells, this.fallingAttack.type);
             sound.lock();
@@ -375,15 +370,6 @@
           this.spawnFallingAttack(this.attackQueue.shift());
         }
       }
-    }
-
-    cellsOverlap(cellsA, cellsB) {
-      for (const [ax, ay] of cellsA) {
-        for (const [bx, by] of cellsB) {
-          if (ax === bx && ay === by) return true;
-        }
-      }
-      return false;
     }
 
     // ---- Loop principal ----
